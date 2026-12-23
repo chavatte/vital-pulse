@@ -1,0 +1,140 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserThresholds(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.systolicHighLimit is int && data.systolicHighLimit >= 110 && data.systolicHighLimit <= 200 &&
+             data.systolicLowLimit is int && data.systolicLowLimit >= 70 && data.systolicLowLimit <= 110 &&
+             data.systolicLowLimit < data.systolicHighLimit &&
+             data.diastolicHighLimit is int && data.diastolicHighLimit >= 70 && data.diastolicHighLimit <= 130 &&
+             data.diastolicLowLimit is int && data.diastolicLowLimit >= 40 && data.diastolicLowLimit <= 75 &&
+             data.diastolicLowLimit < data.diastolicHighLimit &&
+             data.heartRateHighLimit is int && data.heartRateHighLimit >= 80 && data.heartRateHighLimit <= 160 &&
+             data.heartRateLowLimit is int && data.heartRateLowLimit >= 35 && data.heartRateLowLimit <= 70 &&
+             data.heartRateLowLimit < data.heartRateHighLimit &&
+             data.alertsEnabled is bool;
+    }
+
+    function isValidMeasurement(data, userId) {
+      return data.userId is string &&
+             data.userId == userId &&
+             data.systolic is int && data.systolic >= 50 && data.systolic <= 300 &&
+             data.diastolic is int && data.diastolic >= 30 && data.diastolic <= 200 &&
+             data.diastolic < data.systolic &&
+             data.heartRate is int && data.heartRate >= 25 && data.heartRate <= 250 &&
+             data.arm is string && data.arm in ['LEFT', 'RIGHT'] &&
+             data.posture is string && data.posture in ['SITTING', 'STANDING', 'LYING'] &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 300)) &&
+             data.symptoms is list && data.symptoms.size() <= 8 &&
+             (data.symptoms.size() == 0 || data.symptoms[0] is string) &&
+             data.severity is string && data.severity in ['HYPOTENSION', 'NORMAL', 'ELEVATED', 'STAGE_1', 'STAGE_2', 'CRISIS'] &&
+             data.hrStatus is string && data.hrStatus in ['BRADYCARDIA', 'NORMAL', 'TACHYCARDIA'] &&
+             data.hasAlert is bool &&
+             data.alertAcknowledged is bool;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'systolicHighLimit', 'systolicLowLimit',
+                         'diastolicHighLimit', 'diastolicLowLimit',
+                         'heartRateHighLimit', 'heartRateLowLimit',
+                         'alertsEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'systolicHighLimit', 'systolicLowLimit',
+                         'diastolicHighLimit', 'diastolicLowLimit',
+                         'heartRateHighLimit', 'heartRateLowLimit',
+                         'alertsEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidUserThresholds(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                       isValidUserThresholds(incoming(), userId) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'systolicHighLimit', 'systolicLowLimit',
+                         'diastolicHighLimit', 'diastolicLowLimit',
+                         'heartRateHighLimit', 'heartRateLowLimit',
+                         'alertsEnabled', 'updatedAt'
+                       ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /measurements/{measurementId} {
+        allow get: if isOwner(userId) && isValidId(measurementId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(measurementId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'systolic', 'diastolic', 'heartRate',
+                           'arm', 'posture', 'symptoms', 'severity',
+                           'hrStatus', 'hasAlert', 'alertAcknowledged',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'systolic', 'diastolic', 'heartRate',
+                           'arm', 'posture', 'notes', 'symptoms', 'severity',
+                           'hrStatus', 'hasAlert', 'alertAcknowledged',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().createdAt is timestamp && incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidMeasurement(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(measurementId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp && incoming().updatedAt <= request.time &&
+                         isValidMeasurement(incoming(), userId) &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly(['alertAcknowledged', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'systolic', 'diastolic', 'heartRate', 'arm', 'posture',
+                             'notes', 'symptoms', 'severity', 'hrStatus', 'hasAlert',
+                             'alertAcknowledged', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(measurementId);
+      }
+    }
+  }
+}

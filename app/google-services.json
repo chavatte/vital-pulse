@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "940370036047",
+    "project_id": "vital-pulse-2e309",
+    "storage_bucket": "vital-pulse-2e309.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:940370036047:android:034cc26cb7cff9b2e2713a",
+        "android_client_info": {
+          "package_name": "io.github.chavatte.vitalpulse"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "940370036047-4hq1tqqcij1j7k52j1rl0tdajd09bh5h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.github.chavatte.vitalpulse",
+            "certificate_hash": "9093aaed239b819d56d38221ab0e6a5188afa31c"
+          }
+        },
+        {
+          "client_id": "940370036047-a65v2cm6rek0t7liv04k22ldo25lf515.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA1d5pEFBokWTBhbH9fOftw3yV2WoWJEBw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "940370036047-a65v2cm6rek0t7liv04k22ldo25lf515.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
