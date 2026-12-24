@@ -19,6 +19,9 @@ updates:
         patterns:
           - "org.jetbrains.kotlin*"
           - "org.jetbrains.kotlinx:*"
+      squareup:
+        patterns:
+          - "com.squareup.*"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
