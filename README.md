@@ -1,11 +1,37 @@
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00FF00&center=true&vCenter=true&width=760&lines=Initializing+VITAL_PULSE...;Blood+pressure+logging+%7C+Android+%7C+Kotlin;Security+by+Design+%7C+LGPD;Access+granted." alt="Terminal Output" />
+<p align="center">  
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=00FF00&center=true&vCenter=true&width=760&lines=Initializing+VITAL_PULSE...;Blood+pressure+logging+%7C+Android+%7C+Kotlin;Security+by+Design+%7C+LGPD;Access+granted." alt="Terminal Output" />  
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/STATUS-ACTIVE-111111?style=for-the-badge" alt="Status" />
-  <img src="https://img.shields.io/badge/PLATFORM-ANDROID-111111?style=for-the-badge" alt="Platform" />
-  <img src="https://img.shields.io/badge/LICENSE-GPL--3.0--or--later-111111?style=for-the-badge" alt="License" />
+<p align="center">  
+<img src="https://img.shields.io/badge/STATUS-ACTIVE-111111?style=for-the-badge" alt="Status" />  
+<img src="https://img.shields.io/badge/PLATFORM-ANDROID-111111?style=for-the-badge" alt="Platform" />  
+<img src="https://img.shields.io/badge/LICENSE-GPL--3.0--or--later-111111?style=for-the-badge" alt="License" />  
+</p>
+
+<pre style="font-size: 0.5rem;">
+                              \\\\\\\
+                           \\\\\\\\\\\\
+                          \\\\\\\\\\\\\\\
+-------------,-|           |C>   // )\\\\|    .o88b. db   db  .d8b.  db    db  .d8b.  d888888b d888888b d88888b
+           ,','|          /    || ,'/////|   d8P  Y8 88   88 d8' '8b 88    88 d8' '8b '~~88~~' '~~88~~' 88'
+---------,','  |         (,    ||   /////    8P      88ooo88 88ooo88 Y8    8P 88ooo88    88       88    88ooooo
+         ||    |          \\  ||||//''''|    8b      88~~~88 88~~~88 '8b  d8' 88~~~88    88       88    88~~~~~
+         ||    |           |||||||     _|    Y8b  d8 88   88 88   88  '8bd8'  88   88    88       88    88.
+         ||    |______      ''''\____/ \      'Y88P' YP   YP YP   YP    YP    YP   YP    YP       YP    Y88888P
+         ||    |     ,|         _/_____/ \
+         ||  ,'    ,' |        /          |                 ___________________________________________
+         ||,'    ,'   |       |         \  |              / \                                           \
+_________|/    ,'     |      /           | |             |  |                                            |
+_____________,'      ,',_____|      |    | |              \ |      chavatte@duck.com                     |
+             |     ,','      |      |    | |                |                   home.chavatte.dpdns.org  |
+             |   ,','    ____|_____/    /  |                |    ________________________________________|___
+             | ,','  __/ |             /   |                |  /                                            /
+_____________|','   ///_/-------------/   |                 \_/____________________________________________/
+              |===========,'
+</pre>
+
+<p align="center">  
+<img src="docs/assets/vital-pulse-banner.webp" alt="Vital Pulse — coração digital em verde-neon com linha de ECG" width="100%" />  
 </p>
 
 # 🫀 VITAL PULSE // PULSOVITAL
@@ -87,9 +113,16 @@ O `app/google-services.json` do projeto `vital-pulse-2e309` (app `io.github.chav
 
 Releases são geradas pelo workflow `.github/workflows/release.yml`, com APK de release assinado a partir dos secrets do repositório e `SHA256SUMS.txt` ao lado do artefato.
 
+## 💚 APOIE O PROJETO
+
+Se o Vital Pulse te ajuda, considere apoiar o desenvolvimento:
+
+- ****GitHub Sponsors:**** https://github.com/sponsors/chavatte
+- ****Pix:**** https://pix.chavatte.dpdns.org/
+
 ## 📄 LICENÇA
 
-GPL-3.0-or-later. Ver [LICENSE](LICENSE).
+GPL-3.0-or-later. Ver [LICENSE](https://LICENSE).
 
 ## 👁️ AUTOR
 
@@ -138,6 +171,10 @@ Requirements: JDK 17 and the Android SDK.
 ```
 
 The Gradle wrapper is not versioned in this repository; regenerate it with `gradle wrapper` if needed (CI does this automatically). Google sign-in requires an APK signed with the registered release keystore; see the PT-BR section above.
+
+### Support
+
+If Vital Pulse helps you, consider supporting its development via [GitHub Sponsors](https://github.com/sponsors/chavatte) or [Pix](https://pix.chavatte.dpdns.org/).
 
 ### License
 
